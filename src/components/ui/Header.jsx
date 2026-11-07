@@ -114,7 +114,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           {/* Desktop Resume CTA */}
           <motion.a
-            href="https://drive.google.com/drive/folders/1RqNsJFYh2w4dVMM3jBiE_FNF0Z6yrk2P?usp=sharing"
+            href="https://drive.google.com/file/d/1R9QKTbKD7qU-zkLbUY34Ceixq5klWwnd/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.04 }}
