@@ -1,34 +1,35 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Layout, Server, Smartphone, Terminal } from "lucide-react";
 import { Section } from "../ui/Section";
+import { Reveal } from "../ui/Reveal";
 import { cn } from "../../lib/utils";
-import { 
-  SiReact, 
-  SiJavascript, 
-  SiTypescript, 
-  SiTailwindcss, 
-  SiHtml5, 
-  SiFramer, 
-  SiVite, 
-  SiNodedotjs, 
-  SiExpress, 
-  SiSpringboot, 
+import {
+  SiReact,
+  SiJavascript,
+  SiTypescript,
+  SiTailwindcss,
+  SiHtml5,
+  SiFramer,
+  SiVite,
+  SiNodedotjs,
+  SiExpress,
+  SiSpringboot,
   SiPostgresql,
-  SiMysql, 
-  SiSqlite, 
-  SiSequelize, 
-  SiAndroid, 
-  SiKotlin, 
-  SiJetpackcompose, 
+  SiMysql,
+  SiSqlite,
+  SiSequelize,
+  SiAndroid,
+  SiKotlin,
+  SiJetpackcompose,
   SiFlutter,
   SiDart,
   SiPython,
   SiDocker,
-  SiGit, 
-  SiGithub, 
-  SiFigma, 
-  SiPostman, 
-  SiLinux 
+  SiGit,
+  SiGithub,
+  SiFigma,
+  SiPostman,
+  SiLinux,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa6";
 import { TbApi, TbPuzzle } from "react-icons/tb";
@@ -44,9 +45,9 @@ const SKILL_CATEGORIES = [
       { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
       { name: "Vite", icon: SiVite, color: "#646CFF" },
       { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-      { name: "HTML5/CSS3", icon: SiHtml5, color: "#E34F26" },
+      { name: "HTML5 / CSS3", icon: SiHtml5, color: "#E34F26" },
       { name: "Framer Motion", icon: SiFramer, color: "#0055FF" },
-      { name: "WXT / Browser Extensions", icon: TbPuzzle, color: "#F59E0B" },
+      { name: "WXT Extensions", icon: TbPuzzle, color: "#F59E0B" },
     ],
   },
   {
@@ -68,11 +69,11 @@ const SKILL_CATEGORIES = [
     title: "Mobile Development",
     icon: Smartphone,
     skills: [
-      { name: "Flutter", icon: SiFlutter, color: "#02569B" },
-      { name: "Dart", icon: SiDart, color: "#0175C2" },
-      { name: "Android", icon: SiAndroid, color: "#3DDC84" },
       { name: "Kotlin", icon: SiKotlin, color: "#7F52FF" },
       { name: "Jetpack Compose", icon: SiJetpackcompose, color: "#4285F4" },
+      { name: "Android", icon: SiAndroid, color: "#3DDC84" },
+      { name: "Flutter", icon: SiFlutter, color: "#02569B" },
+      { name: "Dart", icon: SiDart, color: "#0175C2" },
       { name: "MVVM", icon: LuLayers, color: "#A855F7" },
     ],
   },
@@ -91,97 +92,88 @@ const SKILL_CATEGORIES = [
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
+const listVariants = {
+  hidden: {},
   visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-    },
+    transition: { staggerChildren: 0.045, delayChildren: 0.08 },
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { 
-    opacity: 1, 
+const chipVariants = {
+  hidden: { opacity: 0, y: 12, filter: "blur(6px)" },
+  visible: {
+    opacity: 1,
     y: 0,
-    transition: { duration: 0.35, ease: "easeOut" }
+    filter: "blur(0px)",
+    transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
 export default function Skills() {
+  const reduce = useReducedMotion();
+
   return (
-    <Section 
-      id="skills" 
-      kicker="stack" 
+    <Section
+      id="skills"
       title="Technical Skills"
       subtitle="The frameworks, languages, and development tools I build with daily."
       className="max-w-7xl"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-        {SKILL_CATEGORIES.map((category) => {
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 xl:gap-x-16 gap-y-12">
+        {SKILL_CATEGORIES.map((category, idx) => {
           const CategoryIcon = category.icon || Layout;
-          return (
-            <motion.div 
-              key={category.title}
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
-              className={cn(
-                "group relative flex flex-col rounded-3xl border border-white/10 bg-neutral-900/50 backdrop-blur-sm",
-                "p-6 sm:p-8 transition-all duration-300",
-                "hover:border-primary/50 hover:bg-neutral-900/80 hover:shadow-2xl hover:shadow-primary/5"
-              )}
-            >
-              {/* Subtle ambient accent gradient on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl pointer-events-none" />
 
-              {/* Card Header */}
-              <div className="relative z-10 flex items-center justify-between gap-4 mb-6 pb-4 border-b border-white/5">
+          return (
+            <Reveal
+              key={category.title}
+              delay={idx * 0.06}
+              className="border-t border-white/10 pt-6"
+            >
+              <div className="flex items-center justify-between gap-4 mb-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:border-primary/40 group-hover:bg-primary/10 transition-colors">
-                    <CategoryIcon size={18} />
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white">
+                  <CategoryIcon size={18} className="text-primary shrink-0" aria-hidden="true" />
+                  <h3 className="text-xl font-bold tracking-tight text-foreground">
                     {category.title}
                   </h3>
                 </div>
-
-                <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
-                  {category.skills.length} skills
+                <span className="font-mono tabular-nums text-xs text-neutral-400">
+                  {String(category.skills.length).padStart(2, "0")}
                 </span>
               </div>
-              
-              {/* Chips */}
-              <div className="relative z-10 flex flex-wrap gap-2.5">
+
+              <motion.ul
+                variants={reduce ? undefined : listVariants}
+                initial={reduce ? false : "hidden"}
+                whileInView={reduce ? undefined : "visible"}
+                viewport={{ once: true, amount: "some" }}
+                className="flex flex-wrap gap-2.5"
+              >
                 {category.skills.map((skill) => {
                   const IconComponent = skill.icon;
                   return (
-                    <motion.span
+                    <motion.li
                       key={skill.name}
-                      variants={itemVariants}
-                      whileHover={{ scale: 1.05, y: -2 }}
-                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      variants={reduce ? undefined : chipVariants}
+                      whileHover={reduce ? undefined : { y: -2, scale: 1.03 }}
+                      transition={{ duration: 0.18, ease: "easeOut" }}
                       className={cn(
-                        "group/chip inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium tracking-wide border cursor-default transition-all duration-200",
-                        "bg-neutral-950/80 border-white/[0.08]",
-                        "text-neutral-300 hover:border-primary/50 hover:bg-neutral-900 hover:text-white shadow-sm hover:shadow-md hover:shadow-black/50"
+                        "group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors duration-200 cursor-default",
+                        "bg-neutral-900/70 border-white/[0.08] text-neutral-200",
+                        "hover:border-primary/45 hover:bg-neutral-900 hover:text-white"
                       )}
                     >
-                      <IconComponent 
-                        size={16} 
-                        className="transition-transform duration-200 group-hover/chip:scale-110 flex-shrink-0"
+                      <IconComponent
+                        size={15}
+                        className="shrink-0 transition-transform duration-200 group-hover:scale-110"
                         style={{ color: skill.color }}
                         aria-hidden="true"
                       />
                       <span>{skill.name}</span>
-                    </motion.span>
+                    </motion.li>
                   );
                 })}
-              </div>
-            </motion.div>
+              </motion.ul>
+            </Reveal>
           );
         })}
       </div>

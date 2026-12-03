@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "../../lib/utils";
 
@@ -15,6 +15,13 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progressScaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   // Track scroll position for header style
   useEffect(() => {
@@ -49,6 +56,13 @@ export default function Header() {
 
   return (
     <>
+      {/* Scroll progress hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: reduceMotion ? scrollYProgress : progressScaleX }}
+        className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-primary/90 pointer-events-none"
+      />
+
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -239,7 +253,7 @@ export default function Header() {
               {/* Bottom resume CTA */}
               <div className="mt-auto px-4 pb-8">
                 <a
-                  href="https://drive.google.com/drive/folders/1RqNsJFYh2w4dVMM3jBiE_FNF0Z6yrk2P?usp=sharing"
+                  href="https://drive.google.com/file/d/1R9QKTbKD7qU-zkLbUY34Ceixq5klWwnd/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-primary text-black font-semibold text-sm hover:bg-primary-hover transition-colors"

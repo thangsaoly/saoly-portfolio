@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a; /* dark gray */
-  --foreground: #ededed; /* off-white */
+  --background: #0a0a0a;
+  --foreground: #ededed;
   --primary: #fbbf24;
   --primary-hover: #f59e0b;
 }
@@ -18,14 +18,36 @@
 }
 
 @layer base {
+  html {
+    color-scheme: dark;
+    scrollbar-color: #2e2e2e #0a0a0a;
+    scrollbar-width: thin;
+  }
+
   body {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    caret-color: var(--primary);
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: #0a0a0a;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
   }
 }
 
@@ -39,21 +61,21 @@
   animation: blink 1s step-start infinite;
 }
 
-/* Availability status pulse — amber halo expanding from the dot */
+/* Availability status pulse — subtle ring expanding from the dot */
 @keyframes status-pulse {
-  0%   { box-shadow: 0 0 0 0 rgb(251 191 36 / 0.5); }
-  70%  { box-shadow: 0 0 0 6px rgb(251 191 36 / 0); }
+  0%   { box-shadow: 0 0 0 0 rgb(251 191 36 / 0.45); }
+  70%  { box-shadow: 0 0 0 5px rgb(251 191 36 / 0); }
   100% { box-shadow: 0 0 0 0 rgb(251 191 36 / 0); }
 }
 
 .animate-status {
-  animation: status-pulse 2s ease-out infinite;
+  animation: status-pulse 2.2s ease-out infinite;
 }
 
 /* Scroll cue fade */
 @keyframes scroll-cue {
-  0%, 100% { opacity: 0.35; transform: translateY(0); }
-  50%      { opacity: 0.8; transform: translateY(4px); }
+  0%, 100% { opacity: 0.45; transform: translateY(0); }
+  50%      { opacity: 0.9; transform: translateY(4px); }
 }
 
 .animate-scroll-cue {

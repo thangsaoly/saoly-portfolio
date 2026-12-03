@@ -4,11 +4,12 @@ export function Input({ className, error, ref, ...props }) {
   return (
     <input
       ref={ref}
+      aria-invalid={error ? "true" : undefined}
       className={cn(
-        "w-full px-4 py-3 rounded-2xl border bg-transparent focus:outline-none transition-all text-foreground",
-        error 
-          ? "border-red-500 focus:ring-1 focus:ring-red-500" 
-          : "border-neutral-800 focus:border-primary focus:ring-1 focus:ring-primary",
+        "w-full px-4 py-3 rounded-xl border bg-neutral-950/60 text-sm sm:text-[15px] text-foreground placeholder:text-neutral-400/70 focus:outline-none transition-colors",
+        error
+          ? "border-red-500/80 focus:border-red-400 focus:ring-2 focus:ring-red-500/25"
+          : "border-white/10 hover:border-white/20 focus:border-primary focus:ring-2 focus:ring-primary/20",
         className
       )}
       {...props}

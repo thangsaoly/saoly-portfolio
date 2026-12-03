@@ -1,10 +1,17 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * Shared blur-reveal wrapper: content emerges from a soft defocus as it
- * enters the viewport — one motion language across the whole site.
+ * Signature blur-reveal entrance: content emerges from a soft defocus
+ * as it scrolls into view, while respecting reduced-motion preferences.
  */
-export function Reveal({ children, delay = 0, y = 24, blur = 10, once = true, className }) {
+export function Reveal({
+  children,
+  delay = 0,
+  y = 22,
+  blur = 10,
+  once = true,
+  className,
+}) {
   const reduce = useReducedMotion();
 
   if (reduce) {
@@ -16,11 +23,11 @@ export function Reveal({ children, delay = 0, y = 24, blur = 10, once = true, cl
       className={className}
       initial={{ opacity: 0, y, filter: `blur(${blur}px)` }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once, margin: "-60px" }}
+      viewport={{ once, amount: "some" }}
       transition={{
-        duration: 0.6,
+        duration: 0.65,
         delay,
-        ease: [0.25, 0.46, 0.45, 0.94],
+        ease: [0.16, 1, 0.3, 1],
       }}
     >
       {children}

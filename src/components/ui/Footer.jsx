@@ -1,5 +1,4 @@
 import { Mail } from "lucide-react";
-import { cn } from "../../lib/utils";
 
 function Github({ size = 18, className = "" }) {
   return (
@@ -20,63 +19,53 @@ function Linkedin({ size = 18, className = "" }) {
   );
 }
 
-function Twitter({ size = 18, className = "" }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-    </svg>
-  );
-}
+const SOCIAL_LINKS = [
+  { label: "GitHub", href: "https://github.com/thangsaoly", icon: Github, external: true },
+  { label: "LinkedIn", href: "https://linkedin.com/in/thang-saoly", icon: Linkedin, external: true },
+  { label: "Email", href: "mailto:thangsaoly987@gmail.com", icon: Mail, external: false },
+];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-white/10 bg-neutral-950 py-12 px-4 mt-auto">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-        
+    <footer className="w-full border-t border-white/10 bg-neutral-950 py-12 px-4 md:px-12 mt-auto">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="flex flex-col items-center md:items-start">
-          <span className="text-xl font-bold tracking-tighter text-foreground mb-2">TS.</span>
+          <a
+            href="#hero"
+            className="inline-flex items-center gap-1.5 text-xl font-black tracking-tighter text-foreground hover:text-primary transition-colors mb-2"
+          >
+            <span>TS</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-primary mb-0.5" />
+          </a>
           <p className="text-sm text-neutral-400 text-center md:text-left">
-            Crafting beautiful and functional web experiences.
+            Full-stack web &amp; Android engineering — built in Phnom Penh.
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
-          <a
-            href="https://github.com/thangsaoly"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 rounded-full border border-neutral-800 bg-neutral-900 hover:hover:bg-neutral-800 text-neutral-400 transition-colors"
-            aria-label="GitHub"
-          >
-            <Github size={18} />
-          </a>
-          <a
-            href="https://linkedin.com/in/thang-saoly"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 rounded-full border border-neutral-800 bg-neutral-900 hover:hover:bg-neutral-800 text-neutral-400 transition-colors"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={18} />
-          </a>
-          <a
-            href="mailto:thangsaoly987@gmail.com"
-            className="p-2 rounded-full border border-neutral-800 bg-neutral-900 hover:hover:bg-neutral-800 text-neutral-400 transition-colors"
-            aria-label="Email"
-          >
-            <Mail size={18} />
-          </a>
+        <div className="flex items-center gap-3">
+          {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
+            <a
+              key={label}
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              aria-label={label}
+              className="p-2.5 rounded-full border border-white/10 bg-neutral-900/80 text-neutral-300 hover:border-primary/50 hover:text-primary hover:bg-neutral-900 transition-colors"
+            >
+              <Icon size={18} />
+            </a>
+          ))}
         </div>
       </div>
-      
-      <div className="max-w-6xl mx-auto mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
-        <p className="text-xs text-neutral-500">
+
+      <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+        <p className="text-xs text-neutral-400">
           © {currentYear} Thang Saoly. All rights reserved.
         </p>
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-600">
-          Designed &amp; built by SAOLY – React • Vite • Tailwind
+        <p className="text-xs text-neutral-400">
+          Built with React, Vite &amp; Tailwind CSS
         </p>
       </div>
     </footer>
