@@ -21,7 +21,7 @@ export const PROJECTS = [
     longDescription: "A comprehensive full-stack travel app featuring an interactive trip dashboard, detailed itinerary modals, financial tracking with expense categorization, and a contextual AI assistant called 'Pisey' powered by OpenRouter. Pisey is injected with the user's real trip data at runtime — so it can answer specifically about your own costs, packing needs, and itinerary. Secured with JWT authentication and built on a React + Express + SQLite stack.",
     tech: ["React 19", "Vite", "Express.js", "SQLite", "Sequelize", "JWT", "OpenRouter AI", "Tailwind CSS"],
     github: "https://github.com/thangsaoly/self-planning-react.git",
-    live: "#"
+    live: "https://self-planning.netlify.app/"
   },
   {
     title: "Vehicle Rental Management System (VRMS)",
