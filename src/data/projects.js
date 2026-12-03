@@ -26,6 +26,7 @@ export const PROJECTS = [
   {
     title: "Vehicle Rental Management System (VRMS)",
     category: "Full-Stack System",
+    image: "/projects/vrms.webp",
     description: "A full-stack enterprise system for managing vehicle fleets, rentals, customers, payments, and staff with role-based access control.",
     longDescription: "VRMS is a client-server application built across two repos. The Spring Boot + Java backend handles fleet management (Cars & Motorcycles), customer records, rental processing with real-time availability, payment tracking (deposits, discounts, damage fees), and RBAC for Manager vs. Regular Staff roles. The React 19 + Vite frontend connects via Axios interceptors that auto-attach JWT tokens, supports dual-role login (Staff + Customer), and uses protected routes to guard the admin dashboard.",
     tech: ["Java", "Spring Boot", "MySQL", "JDBC", "React 19", "Vite", "Tailwind CSS", "JWT", "Axios"],
@@ -36,6 +37,7 @@ export const PROJECTS = [
   {
     title: "ZeroL Launcher",
     category: "Android App",
+    image: "/projects/zerol-launcher.webp",
     description: "Android App Laucher Built for Minimalist and Grayscaler who love to customize their smartphone.",
     longDescription: "ZeroL Launcher is a beautifully crafted, highly optimized Android launcher built with Jetpack Compose. Designed for high-performance and power efficiency, it provides a clean, fluid, and distraction-minimized interface, perfectly tuned for 120Hz displays.",
     tech: ["Android", "Kotlin", "Jetpack Compose", "MVVM Architecture", "Coroutines" ],
@@ -45,6 +47,7 @@ export const PROJECTS = [
   {
     title: "Lofinuous",
     category: "Android App",
+    image: "/projects/lofinuous.webp",
     description: "Lofinuous is a Lo-Fi Radio app. You can play random, continuously Lo-Fi music from Radio Stations. It is an ad-free nusic streamming platform for you to relax and listen while studying.",
     longDescription: "Lofinuous is a dead-simple, beautifully clean Android app that streams curated lofi radio stations straight to your ears — no ads, no accounts, no nonsense. Just open it, hit play, and you're instantly transported to a cozy coffee shop at 2 AM.",
     tech: ["Android", "Kotlin", "Jetpack Compose", "MVVM Architecture", "Hilt", "ExoPlayer", "Coroutines"],

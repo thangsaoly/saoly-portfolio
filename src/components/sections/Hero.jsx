@@ -1,9 +1,24 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  Code2,
+  GraduationCap,
+  Layers,
+  MapPin,
+} from "lucide-react";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/Button";
 import { MatrixBackground } from "../ui/MatrixBackground";
+
+const ABOUT_HIGHLIGHTS = [
+  { icon: Layers, label: "Specialty", value: "Full-Stack & Android" },
+  { icon: Code2, label: "Core Stack", value: "React · Java · Kotlin" },
+  { icon: GraduationCap, label: "Education", value: "BSc CS @ CADT" },
+  { icon: Briefcase, label: "Availability", value: "Open to Work" },
+];
 
 // Roles to cycle through
 const ROLES = ["Full Stack Developer", "Android Developer"];
@@ -81,14 +96,16 @@ export default function Hero() {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.15 }}
               className={cn(
-                "inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full",
-                "bg-primary/[0.07] border border-primary/20 backdrop-blur-md mb-6"
+                "inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full mb-6",
+                "bg-white/[0.05] border border-white/10 backdrop-blur-md",
+                "shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
               )}
             >
-              <span className="w-2 h-2 rounded-full bg-primary animate-status" />
-              <span className="font-mono text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase text-primary">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-status shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
+              <span className="text-xs sm:text-[13px] font-medium text-neutral-200 tracking-tight">
                 Open for Work
               </span>
+              <span aria-hidden="true" className="hidden sm:block h-3 w-px bg-white/15" />
               <span className="hidden sm:inline text-xs text-neutral-400">
                 Internships · Part-time · Freelance
               </span>
@@ -97,7 +114,7 @@ export default function Hero() {
             {/* Name Heading (scaled up to match 110% zoom look) */}
             <h1 className="text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4">
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white to-primary pb-2">
-                Thang Saoly
+                Thang Saoly 
               </span>
             </h1>
             
@@ -161,30 +178,59 @@ export default function Hero() {
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-            className="flex flex-col justify-center scroll-mt-28"
+            className="scroll-mt-28"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl font-bold text-foreground mb-6">
-              Behind the Code
-            </h2>
+            <div className="relative rounded-3xl border border-white/10 bg-neutral-950/65 backdrop-blur-md p-6 sm:p-8 shadow-2xl shadow-black/40 overflow-hidden">
+              {/* Subtle top amber hairline accent */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
+              />
 
-            <div className="space-y-4 text-neutral-300 text-base sm:text-lg leading-relaxed mb-7">
-              <p>
-                I’m a Software Engineering student at CADT in Phnom Penh, specializing in building end-to-end digital solutions. I move seamlessly between crafting React interfaces and developing robust backends using ExpressJS and Java.
-              </p>
-              <p>
-                I approach every project with a focus on clean UI/UX, strong architecture, and rapid prototyping. Whether I'm designing interfaces in Figma or writing scalable code, I am committed to delivering polished, effective solutions.
-              </p>
-              <p className="font-mono text-sm sm:text-base text-primary/90 border-l-2 border-primary/30 pl-4">
-                // I'm open to internships, part-time roles, and selected freelance projects — if your team is building something serious, let's talk.
-              </p>
-            </div>
+              {/* Eyebrow + Location */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-5 border-b border-white/10">
+                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary">
+                  <span className="text-primary/40">// </span>behind the code
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-neutral-400">
+                  <MapPin size={12} className="text-primary/80" />
+                  Phnom Penh, KH
+                </span>
+              </div>
 
-            {/* Stat Cards Grid */}
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
-              <StatCard title="Tech Focus" value="Full Stack" />
-              <StatCard title="Environment" value="Linux & Windows" />
-              <StatCard title="Current Focus" value="Personal Projects" />
-              <StatCard title="Location" value="Phnom Penh" />
+              {/* Tighter heading so Hero name stays #1 */}
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-4">
+                <span className="text-foreground">Engineer by craft.</span>{" "}
+                <span className="text-neutral-400 font-semibold">
+                  Architecting systems, shipping products.
+                </span>
+              </h2>
+
+              {/* Grounded, concrete bio */}
+              <div className="space-y-3.5 text-neutral-300 text-sm sm:text-[15px] leading-relaxed mb-6">
+                <p>
+                  I’m a Computer Science student at{" "}
+                  <span className="text-foreground font-medium">CADT</span>{" "}
+                  focused on building end-to-end software — from full-stack web
+                  platforms in React, Node.js, and Spring Boot to native Android
+                  apps in Kotlin and Jetpack Compose.
+                </p>
+                <p className="text-neutral-400">
+                  From transactional backends to responsive mobile UIs, I care about software that feels fast, reads cleanly, and holds up in production.
+                </p>
+              </div>
+
+              {/* Compact 2x2 Signal Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {ABOUT_HIGHLIGHTS.map((item) => (
+                  <StatCard
+                    key={item.label}
+                    icon={item.icon}
+                    title={item.label}
+                    value={item.value}
+                  />
+                ))}
+              </div>
             </div>
           </motion.div>
 
@@ -203,19 +249,28 @@ export default function Hero() {
   );
 }
 
-function StatCard({ title, value, className }) {
+function StatCard({ icon: Icon, title, value, className }) {
   return (
-    <motion.div 
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
+    <motion.div
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       className={cn(
-        "p-4 sm:p-5 rounded-2xl border backdrop-blur-sm transition-colors",
-        "bg-white/[0.02] border-white/5 hover:border-primary/50",
+        "group flex items-start gap-3 p-3.5 rounded-xl border transition-colors",
+        "bg-white/[0.025] border-white/[0.06] hover:border-primary/35 hover:bg-white/[0.04]",
         className
       )}
     >
-      <div className="text-neutral-500 text-xs sm:text-sm font-medium mb-1.5">{title}</div>
-      <div className="text-base sm:text-lg font-semibold text-foreground">{value}</div>
+      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary">
+        <Icon size={15} />
+      </span>
+      <div className="min-w-0">
+        <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 mb-0.5">
+          {title}
+        </div>
+        <div className="text-sm font-semibold text-foreground truncate">
+          {value}
+        </div>
+      </div>
     </motion.div>
   );
 }
